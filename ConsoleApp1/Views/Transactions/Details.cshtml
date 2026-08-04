@@ -1,0 +1,87 @@
+﻿@model ConsoleApp1.Models.Entities.Transaction
+
+<h2>Transaction Details</h2>
+
+<div class="card">
+
+	<div class="card-body">
+
+		<h4>
+			Transaction #@Model.TransactionId
+		</h4>
+
+		<p>
+
+			<b>Customer:</b>
+
+			@Model.CustomerName
+
+		</p>
+
+		<p>
+
+			<b>Date:</b>
+
+			@Model.Date
+
+		</p>
+
+		<p>
+
+			<b>Total:</b>
+
+			₱@Model.TotalAmount
+
+		</p>
+
+	</div>
+
+</div>
+
+<br />
+
+<table class="table">
+
+	<thead>
+
+		<tr>
+
+			<th>Product</th>
+
+			<th>Qty</th>
+
+			<th>Price</th>
+
+			<th>Total</th>
+
+		</tr>
+
+	</thead>
+
+	<tbody>
+
+		@foreach (var item in Model.PurchasedItems)
+		{
+
+			<tr>
+
+				<td>@item.ProductName</td>
+
+				<td>@item.Quantity</td>
+
+				<td>₱@item.UnitPrice</td>
+
+				<td>₱@item.LineTotal</td>
+
+			</tr>
+
+		}
+
+	</tbody>
+
+</table>
+
+<a asp-action="Index"
+   class="btn btn-secondary">
+	Back
+</a>

@@ -1,0 +1,38 @@
+﻿@model ConsoleApp1.Models.Entities.Transaction
+
+<h2>Payment Successful</h2>
+
+<div class="alert alert-success">
+
+    <h4>
+        Transaction #@Model.TransactionId
+    </h4>
+
+    <p>
+        Customer:
+        <b>@Model.CustomerName</b>
+    </p>
+
+    <p>
+        Date:
+        @Model.Date
+    </p>
+
+    <p>
+        Total:
+        <b>₱@Model.TotalAmount</b>
+    </p>
+
+</div>
+
+<a asp-controller="Product"
+   asp-action="Index"
+   class="btn btn-primary">
+    New Sale
+</a>
+
+<a asp-controller="Transaction"
+   asp-action="Index"
+   class="btn btn-secondary">
+    View Transactions
+</a>

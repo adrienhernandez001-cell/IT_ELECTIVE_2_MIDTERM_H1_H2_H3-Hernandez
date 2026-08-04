@@ -1,0 +1,70 @@
+﻿@model IEnumerable<ConsoleApp1.Models.Entities.Product>
+
+<h1 class="mb-4">
+    💻 Tech Hardware Store
+</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="row">
+
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <h4>@item.Name</h4>
+
+                    <h5>₱@item.Price</h5>
+
+                    @if (item.StockQuantity == 0)
+                    {
+                        <p class="text-danger">
+                            Out of Stock
+                        </p>
+                    }
+                    else
+                    {
+                        <p>
+                            Stock:
+                            <b>@item.StockQuantity</b>
+                        </p>
+
+                        <form asp-controller="Cart"
+                              asp-action="Add"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="ProductId"
+                                   value="@item.Id" />
+
+                            <input class="form-control mb-2"
+                                   type="number"
+                                   name="Quantity"
+                                   value="1"
+                                   min="1" />
+
+                            <button class="btn btn-success w-100">
+                                Add To Cart
+                            </button>
+
+                        </form>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
